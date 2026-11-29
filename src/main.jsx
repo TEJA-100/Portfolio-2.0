@@ -19,7 +19,7 @@ const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'templat
 
 const links = [
   ['Home', '#home'], ['About Me', '#about'], ['Education & Experience', '#education'],
-  ['Skills', '#skills'], ['Projects', '#projects'], ['Certification', '#certifications'], ['Contact', '#contact'],
+  ['Skills', '#skills'], ['Projects', '#projects'], ['Writing', '#writing'], ['Certification', '#certifications'], ['Contact', '#contact'],
 ];
 const socials = [
   { label: 'LinkedIn', brand: 'linkedin', href: 'https://www.linkedin.com/in/tejasai-gudla/', icon: 'fab fa-linkedin-in', external: true },
@@ -35,6 +35,16 @@ const certificates = [
   { title: 'NumPy and Pandas Basics for Future Data Scientists', provider: 'Coursera · University of Michigan', date: 'March 5, 2026', dateTime: '2026-03-05', image: '/certificates/numpy-pandas-coursera.png', icon: 'fa-chart-line', seal: 'CO', href: 'https://www.coursera.org/account/accomplishments/verify/PKJT36F9TO8T' },
   { title: 'Free Python Course', provider: 'GeeksforGeeks', date: 'Course edition · 2025', image: '/certificates/python-gfg.png', icon: 'fa-terminal', seal: 'GFG', href: 'https://media.geeksforgeeks.org/courses/certificates/46bafb535a635ef3b6bb3d4d5203493d.pdf' },
 ];
+const featuredArticle = {
+  category: 'JAVASCRIPT',
+  categoryCount: '+2',
+  readingTime: '5 min read',
+  title: 'JavaScript Event Loop: What Happens Behind the Scenes?',
+  summary: 'Understand how JavaScript handles asynchronous operations using the Call Stack, Web APIs, Callback Queue, and Event Loop.',
+  date: 'November 29, 2026',
+  dateTime: '2026-11-29',
+  href: 'https://tejasai06.hashnode.dev/javascript-event-loop-what-happens-behind-the-sceneshere',
+};
 const projects = [
   { title: 'ResuMatch — AI-Powered Resume Analyzer', description: 'A full-stack resume analysis platform that evaluates resumes against job requirements using ATS-based skill matching and scoring. Automated document parsing, candidate dashboards, and recruiter-focused features simplify resume evaluation.', highlights: ['Parses PDF and DOCX resumes to extract candidate information and skills.', 'Matches skills against job requirements and calculates resume scores.', 'Provides JWT authentication with separate candidate and recruiter dashboards.'], tags: ['React.js', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'JWT', 'REST APIs', 'PDF Parsing', 'DOCX Parsing'], date: 'MAY 2026', demo: 'https://resu-match-one.vercel.app/', repo: 'https://github.com/TEJA-100/ResuMatch', image: '/projects/ats-resume.png', icon: 'fa-file-lines', accent: 'resume' },
   { title: 'TaskFlow — Task Management Application', description: 'A MERN-stack task management application for organizing daily activities through a structured, intuitive interface. It supports task organization, priority management, and progress tracking for personal productivity and workflow management.', highlights: ['Create, edit, delete, and track tasks by status.', 'Organize work with priorities, categories, due dates, and subtasks.', 'Uses REST APIs and MongoDB for persistent task management.'], tags: ['React.js', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs', 'JavaScript'], date: 'MAY 2026', demo: 'https://to-do-list-seven-delta-15.vercel.app/', repo: 'https://github.com/TEJA-100/TaskFlow', image: '/projects/taskflow.png', icon: 'fa-list-check', accent: 'taskflow' },
@@ -232,7 +242,7 @@ function About() {
     <div className="about-layout"><figure className="about-photo-frame"><img src="/profile1.jpg" alt="Teja Sai Gudla in a black suit at his university" className="about-photo" /></figure>
       <div className="about-copy-block"><div className="about-identity"><Eyebrow>HELLO, I’M TEJA SAI GUDLA</Eyebrow><h3>Software Developer</h3><p className="about-specialty">MERN STACK DEVELOPER · IOT ENTHUSIAST · GENAI</p></div><p>I’m an Electronics and Communication Engineering undergraduate at Aditya University, driven by an interest in engineering software, exploring emerging technologies, and translating complex ideas into practical digital solutions.</p><p>My technical expertise spans JavaScript, React, Node.js, Express.js, and MongoDB, with a focus on crafting intuitive web experiences, robust REST APIs, and scalable backend architectures.</p><p>I’m expanding my knowledge of Generative AI, Retrieval-Augmented Generation (RAG), and intelligent application development, exploring how AI capabilities can be integrated into meaningful real-world systems.</p><SocialLinks className="about-socials" /><ExternalLink className="button button-lime about-resume" href="https://drive.google.com/uc?export=download&id=1SknwOn0uy4_Thfxtp_JNLkXe02BPu3-s"><i className="fas fa-file-pdf" aria-hidden="true" />Download my CV</ExternalLink></div>
     </div>
-    <div className="stats-grid" aria-label="Portfolio statistics"><article className="stat-card"><span className="stat-number">08+</span><span className="stat-label">Projects</span></article><article className="stat-card"><span className="stat-number">02</span><span className="stat-label">Months Experience</span></article></div>
+    <div className="stats-grid" aria-label="Portfolio statistics"><article className="stat-card"><span className="stat-number">10+</span><span className="stat-label">Projects</span></article><a className="stat-card stat-card-link" href="#writing" aria-label="Read Teja's technical writing"><span className="stat-number">01</span><span className="stat-label">Articles</span></a><article className="stat-card"><span className="stat-number">02</span><span className="stat-label">Months Experience</span></article></div>
   </section>;
 }
 
@@ -353,6 +363,23 @@ function Projects() {
   return <section className="section-wrap projects-section" id="projects" aria-labelledby="projects-title"><SectionHeading number="04" eyebrow="SELECTED WORK" id="projects-title" title={<>Ideas, made <span>real.</span></>} intro="A selection of projects built through curiosity, iteration, and plenty of coffee." /><LazyMotion features={domAnimation}><ProjectCarousel /></LazyMotion></section>;
 }
 
+function TechnicalWriting() {
+  const article = featuredArticle;
+  return <section className="section-wrap writing-section" id="writing" aria-labelledby="writing-title">
+    <SectionHeading number="05" eyebrow="NOTES FROM THE STACK" id="writing-title" centered title={<>Technical <span>Writing.</span></>} intro="Ideas, engineering notes, and practical explanations from what I’m learning and building." />
+    <article className="article-card">
+      <div className="article-card-topline">
+        <span className="article-category"><i className="fab fa-js" aria-hidden="true" />{article.category}<b>{article.categoryCount}</b></span>
+        <span className="article-reading-time"><i className="far fa-clock" aria-hidden="true" />{article.readingTime}</span>
+      </div>
+      <i className="fab fa-js article-watermark" aria-hidden="true" />
+      <h3><ExternalLink href={article.href}>{article.title}</ExternalLink></h3>
+      <p className="article-summary">{article.summary}</p>
+      <div className="article-card-footer"><time dateTime={article.dateTime}>{article.date}</time><ExternalLink className="article-read-link" href={article.href}>Read <i className="fas fa-arrow-up-right-from-square" aria-hidden="true" /></ExternalLink></div>
+    </article>
+  </section>;
+}
+
 function Certificates() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -366,7 +393,7 @@ function Certificates() {
     return () => window.clearInterval(timer);
   }, [active, paused, hovered, focused]);
   const onKeyDown = event => { if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); const change = event.key === 'ArrowRight' ? 1 : -1; const next = (active + change + certificates.length) % certificates.length; choose(next); document.querySelector(`[data-cert-index="${next}"]`)?.focus(); } };
-  return <section className="section-wrap cert-section" id="certifications" aria-labelledby="cert-title"><SectionHeading number="05" eyebrow="LEARNING IN PUBLIC" id="cert-title" title={<>Certifications &amp; <span>milestones.</span></>} intro="Courses and credentials that mark a few steps in the learning journey." /><div className="cert-carousel" role="region" aria-roledescription="carousel" aria-label="Certificates" onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)} onFocus={() => setFocused(true)} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}><div className="cert-track" aria-live={paused || hovered || focused ? 'polite' : 'off'}><article className="cert-feature" key={certificate.title}><div className={`cert-art${certificate.image ? ' has-image' : ''}`}>{certificate.image ? <img className="cert-image" src={certificate.image} alt={`${certificate.title} certificate from ${certificate.provider}`} /> : <><span className="cert-art-label">CERTIFICATE / <b>{String(active + 1).padStart(2, '0')}</b></span><i className={`fas ${certificate.icon}`} aria-hidden="true" /><span className="cert-art-line" /><span className="cert-art-seal">{certificate.seal}</span></>}</div><div className="cert-feature-copy"><Eyebrow>CERTIFICATE {String(active + 1).padStart(2, '0')} / {String(certificates.length).padStart(2, '0')}</Eyebrow><h3>{certificate.title}</h3><p className="cert-provider">{certificate.provider}</p><p className="cert-date">{certificate.dateTime ? <time dateTime={certificate.dateTime}>{certificate.date}</time> : certificate.date}</p><ExternalLink className="text-link" href={certificate.href}>View certificate <span aria-hidden="true">↗</span></ExternalLink></div></article></div><div className="cert-controls"><button className="cert-arrow" type="button" aria-label="Previous certificate" onClick={() => choose((active - 1 + certificates.length) % certificates.length)}>←</button><div className="cert-dots" role="group" aria-label="Choose a certificate" onKeyDown={onKeyDown}>{certificates.map((item, index) => <button key={item.title} type="button" data-cert-index={index} className={`cert-dot${active === index ? ' is-active' : ''}`} aria-label={`Show ${item.title} certificate`} aria-current={active === index ? 'true' : undefined} onClick={() => choose(index)} />)}</div><button className="cert-arrow" type="button" aria-label="Next certificate" onClick={() => choose((active + 1) % certificates.length)}>→</button><span className="cert-counter"><span>{String(active + 1).padStart(2, '0')}</span> / {String(certificates.length).padStart(2, '0')}</span><button className="cert-toggle" type="button" aria-label={paused ? 'Resume automatic certificate carousel' : 'Pause automatic certificate carousel'} aria-pressed={paused} onClick={() => setPaused(value => !value)}><span aria-hidden="true">{paused ? '▶' : 'Ⅱ'}</span></button></div></div></section>;
+  return <section className="section-wrap cert-section" id="certifications" aria-labelledby="cert-title"><SectionHeading number="06" eyebrow="LEARNING IN PUBLIC" id="cert-title" title={<>Certifications &amp; <span>milestones.</span></>} intro="Courses and credentials that mark a few steps in the learning journey." /><div className="cert-carousel" role="region" aria-roledescription="carousel" aria-label="Certificates" onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)} onFocus={() => setFocused(true)} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}><div className="cert-track" aria-live={paused || hovered || focused ? 'polite' : 'off'}><article className="cert-feature" key={certificate.title}><div className={`cert-art${certificate.image ? ' has-image' : ''}`}>{certificate.image ? <img className="cert-image" src={certificate.image} alt={`${certificate.title} certificate from ${certificate.provider}`} /> : <><span className="cert-art-label">CERTIFICATE / <b>{String(active + 1).padStart(2, '0')}</b></span><i className={`fas ${certificate.icon}`} aria-hidden="true" /><span className="cert-art-line" /><span className="cert-art-seal">{certificate.seal}</span></>}</div><div className="cert-feature-copy"><Eyebrow>CERTIFICATE {String(active + 1).padStart(2, '0')} / {String(certificates.length).padStart(2, '0')}</Eyebrow><h3>{certificate.title}</h3><p className="cert-provider">{certificate.provider}</p><p className="cert-date">{certificate.dateTime ? <time dateTime={certificate.dateTime}>{certificate.date}</time> : certificate.date}</p><ExternalLink className="text-link" href={certificate.href}>View certificate <span aria-hidden="true">↗</span></ExternalLink></div></article></div><div className="cert-controls"><button className="cert-arrow" type="button" aria-label="Previous certificate" onClick={() => choose((active - 1 + certificates.length) % certificates.length)}>←</button><div className="cert-dots" role="group" aria-label="Choose a certificate" onKeyDown={onKeyDown}>{certificates.map((item, index) => <button key={item.title} type="button" data-cert-index={index} className={`cert-dot${active === index ? ' is-active' : ''}`} aria-label={`Show ${item.title} certificate`} aria-current={active === index ? 'true' : undefined} onClick={() => choose(index)} />)}</div><button className="cert-arrow" type="button" aria-label="Next certificate" onClick={() => choose((active + 1) % certificates.length)}>→</button><span className="cert-counter"><span>{String(active + 1).padStart(2, '0')}</span> / {String(certificates.length).padStart(2, '0')}</span><button className="cert-toggle" type="button" aria-label={paused ? 'Resume automatic certificate carousel' : 'Pause automatic certificate carousel'} aria-pressed={paused} onClick={() => setPaused(value => !value)}><span aria-hidden="true">{paused ? '▶' : 'Ⅱ'}</span></button></div></div></section>;
 }
 
 function Contact() {
@@ -402,7 +429,7 @@ function Contact() {
     }
     finally { setSending(false); }
   };
-  return <section className="section-wrap contact-section" id="contact" aria-labelledby="contact-title"><div className="contact-intro"><Eyebrow>06 — HAVE A GOOD ONE IN MIND?</Eyebrow><h2 id="contact-title">Let’s make<br /><span>something together.</span></h2><p>Have a project, opportunity, or idea you’d like to discuss? I’d love to hear about it.</p><a className="contact-email" href="mailto:teja75003@gmail.com">teja75003@gmail.com <span aria-hidden="true">↗</span></a><a className="contact-phone" href="tel:+917386475223"><i className="fas fa-phone" aria-hidden="true" /> +91 73864 75223</a><p className="contact-location"><i className="fas fa-location-dot" aria-hidden="true" /> Rajamahendravaram</p><SocialLinks className="contact-socials" /></div>
+  return <section className="section-wrap contact-section" id="contact" aria-labelledby="contact-title"><div className="contact-intro"><Eyebrow>07 — HAVE A GOOD ONE IN MIND?</Eyebrow><h2 id="contact-title">Let’s make<br /><span>something together.</span></h2><p>Have a project, opportunity, or idea you’d like to discuss? I’d love to hear about it.</p><a className="contact-email" href="mailto:teja75003@gmail.com">teja75003@gmail.com <span aria-hidden="true">↗</span></a><a className="contact-phone" href="tel:+917386475223"><i className="fas fa-phone" aria-hidden="true" /> +91 73864 75223</a><p className="contact-location"><i className="fas fa-location-dot" aria-hidden="true" /> Rajamahendravaram</p><SocialLinks className="contact-socials" /></div>
     <form className="contact-form" onSubmit={submit}><div className="form-row"><label>Your name<input type="text" name="name" autoComplete="name" placeholder="Name" required /></label><label>Email address<input type="email" name="email" autoComplete="email" placeholder="you@example.com" required /></label></div><label>Subject<input type="text" name="subject" placeholder="What’s this about?" required /></label><label>Your message<textarea name="message" rows="4" placeholder="A little about what you have in mind…" required /></label><button className="button button-lime send-button" type="submit" disabled={sending}><span>{sending ? 'Sending…' : 'Send message'}</span><i className="fas fa-arrow-up-right-from-square" aria-hidden="true" /></button><p className={`form-status ${statusTone}`} role="status" aria-live="polite">{status}</p></form>
   </section>;
 }
@@ -550,7 +577,7 @@ function App() {
       const revealSelector = [
         '.section-heading', '.about-photo-frame', '.about-identity', '.about-copy-block > p', '.about-socials', '.about-resume', '.stat-card',
         '.timeline-group > .subsection-label', '.timeline-entry', '.skill-tabs', '.skill-category', '.service-card',
-        '.project-switch', '.project-carousel-controls', '.cert-feature', '.cert-controls',
+        '.project-switch', '.project-carousel-controls', '.article-card', '.cert-feature', '.cert-controls',
         '.contact-intro > *', '.contact-form', '.footer-grid > *', '.footer-bottom > *',
       ].join(',');
       const revealTargets = document.querySelectorAll(revealSelector);
@@ -583,7 +610,7 @@ function App() {
     }
     return () => { cancelled = true; gsapContext?.revert(); observer.disconnect(); };
   }, []);
-  return <><ParticleBackdrop /><CursorFollower /><ScrollProgress /><MagneticInteractions /><PageLoadingBar /><a className="skip-link" href="#main">Skip to content</a><Header activeSection={activeSection} /><main id="main"><Hero /><About /><Journey /><Skills /><Projects /><Certificates /><Contact /></main><Footer /><ChatAssistant /></>;
+  return <><ParticleBackdrop /><CursorFollower /><ScrollProgress /><MagneticInteractions /><PageLoadingBar /><a className="skip-link" href="#main">Skip to content</a><Header activeSection={activeSection} /><main id="main"><Hero /><About /><Journey /><Skills /><Projects /><TechnicalWriting /><Certificates /><Contact /></main><Footer /><ChatAssistant /></>;
 }
 
 createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>);

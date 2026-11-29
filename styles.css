@@ -518,3 +518,37 @@ main{position:relative;z-index:1}
 @media(max-width:640px){.hero-3d-host{display:none}.hero-scene-fallback{inset:5% 8%;border-color:rgba(202,255,84,.14);box-shadow:0 0 0 20px rgba(202,255,84,.018),0 0 52px rgba(202,255,84,.06)}}
 @media(prefers-reduced-motion:reduce){.ambient-particles{opacity:.21}.cursor-follower{display:none}.hero-3d-host{display:none}.hero-kinetic-word{animation:none}.hero-badge{animation:none}.button,.nav-links a{transition:none}.skill-chip,.project-tags span,.project-tech span,.service-card{transition:none}}
 
+/* Technical writing: a single featured article in the same animated lime-on-black language. */
+.writing-section{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 54%,rgba(202,255,84,.025),transparent 55%)}
+.writing-section::before,.writing-section::after{content:"";position:absolute;z-index:0;pointer-events:none}
+.writing-section::before{inset:0;opacity:.46;background-image:repeating-radial-gradient(ellipse at 23% 48%,transparent 0 58px,rgba(202,255,84,.055) 59px 60px,transparent 61px 116px);mask-image:linear-gradient(180deg,transparent,black 18%,black 82%,transparent);animation:writing-contour-drift 34s ease-in-out infinite alternate}
+.writing-section::after{top:20%;right:5%;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(202,255,84,.085),rgba(202,255,84,.018) 42%,transparent 72%);filter:blur(5px);animation:portfolio-glow-float 13s ease-in-out infinite alternate}
+.writing-section>*{position:relative;z-index:1}
+.writing-section .section-heading{margin-bottom:48px}
+.article-card{position:relative;isolation:isolate;overflow:hidden;width:min(100%,850px);min-height:285px;margin:0 auto;padding:clamp(24px,4vw,38px);border:1px solid #30332c;border-radius:16px;background:linear-gradient(145deg,rgba(23,24,22,.98),rgba(15,16,14,.98));box-shadow:0 22px 60px rgba(0,0,0,.16);transition:transform .35s var(--ease),border-color .35s ease,box-shadow .35s ease}
+.article-card::after{content:"";position:absolute;z-index:-1;inset:auto -12% -100% 30%;height:220px;border-radius:50%;background:radial-gradient(ellipse,rgba(202,255,84,.075),transparent 67%);filter:blur(8px);pointer-events:none;transition:opacity .35s ease}
+.article-card:hover{transform:translateY(-5px);border-color:rgba(202,255,84,.42);box-shadow:0 28px 65px rgba(0,0,0,.25),0 0 28px rgba(202,255,84,.035)}
+.article-card:focus-within{border-color:rgba(202,255,84,.5)}
+.article-card-topline{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+.article-category{display:inline-flex;align-items:center;gap:9px;min-height:27px;padding:0 11px;border:1px solid rgba(202,255,84,.22);border-radius:999px;background:rgba(202,255,84,.08);color:var(--lime);font:700 10px var(--mono);letter-spacing:.055em}
+.article-category i{font-size:14px}.article-category b{padding-left:8px;border-left:1px solid rgba(202,255,84,.3);font-weight:500}
+.article-reading-time{display:inline-flex;align-items:center;gap:7px;color:#8f928a;font:10px var(--mono);white-space:nowrap}.article-reading-time i{color:#73776d}
+.article-watermark{position:absolute;z-index:-1;top:11px;right:19px;color:var(--text);font-size:clamp(94px,15vw,150px);line-height:1;opacity:.045;transform:rotate(8deg);pointer-events:none;animation:article-mark-float 7s ease-in-out infinite alternate}
+.article-card h3,.article-summary,.article-card-footer{position:relative;z-index:1}
+.article-card h3{max-width:680px;margin:0 0 12px;font-size:clamp(25px,4vw,38px);line-height:1.14;letter-spacing:-.055em;font-weight:600}
+.article-card h3 a{color:var(--text);text-decoration:none;transition:color .22s ease}.article-card h3 a:hover{color:var(--lime)}
+.article-summary{max-width:650px;margin:0;color:#a4a69e;font-size:14px;line-height:1.7}
+.article-card-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.075)}
+.article-card-footer time{color:#777b71;font:italic 10px var(--mono);letter-spacing:.025em}
+.article-read-link{display:inline-flex;align-items:center;gap:9px;color:var(--lime);font-size:12px;font-weight:700;text-decoration:none;transition:gap .22s ease,color .22s ease}
+.article-read-link:hover{gap:13px;color:#e1ff9e}
+.article-read-link:focus-visible,.article-card h3 a:focus-visible,.stat-card-link:focus-visible{outline:2px solid var(--lime);outline-offset:4px;border-radius:4px}
+.stat-card-link{position:relative;color:inherit;text-decoration:none;transition:transform .28s var(--ease),border-color .28s ease,background .28s ease}
+.stat-card-link:hover{transform:translateY(-4px);border-color:rgba(202,255,84,.45);background:linear-gradient(135deg,rgba(202,255,84,.055),rgba(255,255,255,.004))}
+.stats-grid{width:min(100%,760px);grid-template-columns:repeat(3,minmax(0,1fr));margin-inline:auto}
+@keyframes writing-contour-drift{from{background-position:0 0;transform:translate3d(-.5%,0,0)}to{background-position:58px 28px;transform:translate3d(.5%,0,0)}}
+@keyframes article-mark-float{from{transform:translate3d(0,2px,0) rotate(8deg)}to{transform:translate3d(0,-9px,0) rotate(4deg)}}
+@media(max-width:640px){.writing-section::before{opacity:.28;background-size:auto}.writing-section::after{top:12%;right:-10%;width:190px;height:190px}.writing-section .section-heading{margin-bottom:34px}.article-card{min-height:0;padding:23px 19px;border-radius:12px}.article-card-topline{margin-bottom:20px}.article-card h3{font-size:clamp(23px,7vw,31px)}.article-summary{font-size:12px;line-height:1.65}.article-card-footer{margin-top:22px;padding-top:15px}.article-category{font-size:9px}.article-reading-time{font-size:9px}.stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:370px){.stats-grid{gap:6px}.stat-card{padding:13px 8px}.stat-number{font-size:23px}.stat-label{font-size:7px;letter-spacing:.045em}.article-card{padding-inline:16px}.article-category{gap:6px;padding-inline:8px}.article-reading-time{gap:5px}}
+@media(prefers-reduced-motion:reduce){.writing-section::before,.writing-section::after,.article-watermark{animation:none}.article-card,.stat-card-link,.article-read-link,.article-card h3 a{transition:none}.article-card:hover,.stat-card-link:hover{transform:none}}
+
