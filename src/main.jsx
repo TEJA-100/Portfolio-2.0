@@ -43,7 +43,7 @@ const featuredArticle = {
   summary: 'Understand how JavaScript handles asynchronous operations using the Call Stack, Web APIs, Callback Queue, and Event Loop.',
   date: 'November 29, 2026',
   dateTime: '2026-11-29',
-  href: 'https://tejasai06.hashnode.dev/javascript-event-loop-what-happens-behind-the-sceneshere',
+  href: 'https://tejasai06.hashnode.dev/javascript-event-loop-what-happens-behind-the-scenes',
 };
 const projects = [
   { title: 'ResuMatch — AI-Powered Resume Analyzer', description: 'A full-stack resume analysis platform that evaluates resumes against job requirements using ATS-based skill matching and scoring. Automated document parsing, candidate dashboards, and recruiter-focused features simplify resume evaluation.', highlights: ['Parses PDF and DOCX resumes to extract candidate information and skills.', 'Matches skills against job requirements and calculates resume scores.', 'Provides JWT authentication with separate candidate and recruiter dashboards.'], tags: ['React.js', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'JWT', 'REST APIs', 'PDF Parsing', 'DOCX Parsing'], date: 'MAY 2026', demo: 'https://resu-match-one.vercel.app/', repo: 'https://github.com/TEJA-100/ResuMatch', image: '/projects/ats-resume.png', icon: 'fa-file-lines', accent: 'resume' },
@@ -270,7 +270,7 @@ function TechStackIcon({ name, className = '' }) {
 }
 const skillGroups = [
   { title: 'Programming Languages', items: [['Python', 'python'], ['C', 'c-mark'], ['C++', 'cpp'], ['Java', 'java'], ['JavaScript', 'js']] },
-  { title: 'Frontend Development', items: [['HTML5', 'html5'], ['CSS3', 'css3'], ['Bootstrap', 'bootstrap5'], ['Tailwind CSS', 'tailwindcss'], ['React.js', 'react']] },
+  { title: 'Frontend Development', items: [['HTML5', 'html5'], ['CSS3', 'css3'], ['Bootstrap', 'bootstrap5'], ['Tailwind CSS', 'tailwindcss'], ['React.js', 'react'], ['Figma', 'figma']] },
   { title: 'Backend & Tools', items: [['Node.js', 'nodejs'], ['Express.js', 'expressjs'], ['Firebase', 'firebase'], ['MongoDB', 'mongodb'], ['Git', 'git'], ['GitHub', 'github'], ['VS Code', 'vscode'], ['Render', 'render']] },
   { title: 'Libraries', items: [['NumPy', 'numpy'], ['Pandas', 'pandas'], ['Matplotlib', 'fa-chart-column']] },
 ];
